@@ -4,10 +4,12 @@
 
 use Bugsnag\Client;
 use PHPUnit\Framework\TestCase;
+use Sulao\ThinkBugsnag\BugsnagHandle;
 use Sulao\ThinkBugsnag\BugsnagService;
 use think\App;
+use think\exception\Handle;
 
-class BugsnagServiceTest extends TestCase
+class BugsnagTest extends TestCase
 {
     public function testBugsnag()
     {
@@ -27,6 +29,25 @@ class BugsnagServiceTest extends TestCase
         try {
             $bugsnag->notifyException(
                 new Exception('Unit Test exception ' . date('Y-m-d H:i:s'))
+            );
+        } catch (Exception $exception) {
+        }
+        $this->assertNull($exception);
+
+        $exceptionHandle = new class ($app) extends Handle
+        {
+            use BugsnagHandle;
+
+            public function report(Throwable $exception): void
+            {
+                $this->reportBugsnag($exception);
+            }
+        };
+
+        $exception = null;
+        try {
+            $exceptionHandle->report(
+                new Exception('Unit Test exception2 ' . date('Y-m-d H:i:s'))
             );
         } catch (Exception $exception) {
         }
