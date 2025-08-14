@@ -24,7 +24,8 @@ return [
 ];
 ```
 更多配置项请参考 [bugsnag.php](./bugsnag.php)
-本包通过 `composer.json` 注册[服务](https://doc.thinkphp.cn/v8_0/system_service.html), 配置好就可以使用了, 不需要做其他代码修改。
+
+本包通过 [composer.json](./composer.json) 注册[服务](https://doc.thinkphp.cn/v8_0/system_service.html), 配置好就可以使用了, 不需要做其他代码修改。
 
 # 测试
 
